@@ -3,6 +3,15 @@ def main(inp, is_real):
     res = 0
     # has to find next waypoint
     # rvobyg
+    freq = dict()
+    for c in inp:
+        freq[c] = freq.get(c, 0) + 1
+
+    inp = ""
+    for k in "rvbgyo":
+        for i in range(freq.get(k, 0)):
+            inp += k
+    print(inp)
     idx = 0
     PATTERN = "roygbv"
     for i, v in enumerate(inp):
@@ -19,7 +28,7 @@ def main(inp, is_real):
     print(res)
 
 samp_inp = r"""
-roygbv
+roygbvroygbvroygbv
 """
 
 real_inp = r"""
