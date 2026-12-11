@@ -18,6 +18,15 @@ def main(inp, is_real):
     coords_set = set(coords)
     res = set()
 
+    def check(c1, c2, c3, c4) -> tuple[bool, list]:
+        l = [c1, c2, c3, c4]
+        l.sort()
+        ret = True
+        for k in range(1, 4):
+            if l[k] == l[k-1]: 
+                ret = False
+        return (ret, l)
+
     for c1 in range(len(coords)):
         for c2 in range(c1 + 1, len(coords)):
             c1_x, c1_y = coords[c1]
@@ -28,15 +37,11 @@ def main(inp, is_real):
                 c3_x, c3_y = c1_x + dist, c1_y
                 c4_x, c4_y = c2_x + dist, c2_y
 
+                if check(coords[c1], coords[c2], (c3_x, c3_y), (c4_x, c4_y))[0]:
+                    res.add(tuple())
+
                 if (c3_x, c3_y) in coords_set and (c4_x, c4_y) in coords_set:
-                    l = [coords[c1], coords[c2], (c3_x, c3_y), (c4_x, c4_y)]
-                    l.sort()
-                    ret = True
-                    for k in range(1, 4):
-                        if l[k] == l[k-1]: 
-                            ret = False
-                    if ret:
-                        res.add(tuple(l))
+                  
 
                 # check down
                 
@@ -84,13 +89,6 @@ def main(inp, is_real):
                         res.add(tuple(l))
 
     print(len(res))
-
-
-                
-            
-
-    
-    
 
 samp_inp = r"""
 #####
